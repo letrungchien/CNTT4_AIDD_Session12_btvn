@@ -1,0 +1,59 @@
+
+> test
+> node --test --test-reporter=spec
+
+✔ đặt được một lịch hợp lệ (416.7386ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (19.3043ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (43.6057ms)
+✔ hai lịch liền kề đều được nhận (70.4963ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (58.7265ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (39.0309ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (32.7771ms)
+✔ hủy lịch không tồn tại trả 404 (4.4799ms)
+✖ hủy lịch đã hủy bị từ chối và nói rõ lý do (447.5013ms)
+✖ hủy các buổi còn lại từ một buổi đã hủy bị từ chối, buổi sau giữ nguyên (105.3321ms)
+✔ buổi phía sau đã hủy lẻ không cản việc hủy các buổi còn lại (84.6763ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1025.2331
+
+✖ failing tests:
+
+test at tests\cancel-already-cancelled.test.js:14:1
+✖ hủy lịch đã hủy bị từ chối và nói rõ lý do (447.5013ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///E:/ADV-k24/Ss12/btvn/booking-app/tests/cancel-already-cancelled.test.js:20:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+test at tests\cancel-already-cancelled.test.js:25:1
+✖ hủy các buổi còn lại từ một buổi đã hủy bị từ chối, buổi sau giữ nguyên (105.3321ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///E:/ADV-k24/Ss12/btvn/booking-app/tests/cancel-already-cancelled.test.js:31:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual'
+  }

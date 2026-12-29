@@ -7,6 +7,7 @@ export default function MyBookingsView() {
   const [error, setError] = useState('');
   const [confirmTarget, setConfirmTarget] = useState(null);
   const [cancelling, setCancelling] = useState(false);
+  const [refusal, setRefusal] = useState('');
 
   const loadBookings = useCallback(async () => {
     setLoading(true);
@@ -27,10 +28,14 @@ export default function MyBookingsView() {
     loadBookings();
   }, [loadBookings]);
 
+  const closeDialog = () => {
+    setConfirmTarget(null);
+    setRefusal('');
+  };
+
   const handleConfirmCancel = async (scope = 'single') => {
     if (!confirmTarget) return;
     setCancelling(true);
-    setError('');
     try {
       const response = await fetch(`/api/bookings/${confirmTarget.id}/cancel`, {
         method: 'PATCH',
@@ -45,9 +50,10 @@ export default function MyBookingsView() {
       setBookings((prev) =>
         prev.map((item) => (cancelledIds.has(item.id) ? {...item, status: 'cancelled'} : item)),
       );
-      setConfirmTarget(null);
+      closeDialog();
     } catch (err) {
-      setError(err.message);
+      setRefusal(err.message);
+      loadBookings();
     } finally {
       setCancelling(false);
     }
@@ -98,7 +104,7 @@ export default function MyBookingsView() {
       )}
 
       {confirmTarget && (
-        <div className="modal-backdrop" role="presentation" onClick={() => !cancelling && setConfirmTarget(null)}>
+        <div className="modal-backdrop" role="presentation" onClick={() => !cancelling && closeDialog()}>
           <div
             className="modal"
             role="dialog"
@@ -107,22 +113,26 @@ export default function MyBookingsView() {
             onClick={(event) => event.stopPropagation()}
           >
             <h2 id="cancel-dialog-title" className="modal-title">
-              Xác nhận hủy lịch
+              {refusal ? 'Không hủy được lịch' : 'Xác nhận hủy lịch'}
             </h2>
-            <p className="modal-body">
-              Bạn có chắc muốn hủy lịch &ldquo;{confirmTarget.title}&rdquo; tại {confirmTarget.roomName} vào{' '}
-              {formatDateVN(confirmTarget.date)} ({confirmTarget.startTime}–{confirmTarget.endTime})?
-            </p>
+            {refusal ? (
+              <p className="modal-body refusal" role="alert">{refusal}</p>
+            ) : (
+              <p className="modal-body">
+                Bạn có chắc muốn hủy lịch &ldquo;{confirmTarget.title}&rdquo; tại {confirmTarget.roomName} vào{' '}
+                {formatDateVN(confirmTarget.date)} ({confirmTarget.startTime}–{confirmTarget.endTime})?
+              </p>
+            )}
             <div className="modal-actions">
               <button
                 type="button"
                 className="btn-secondary"
                 disabled={cancelling}
-                onClick={() => setConfirmTarget(null)}
+                onClick={closeDialog}
               >
-                Quay lại
+                {refusal ? 'Đóng' : 'Quay lại'}
               </button>
-              {confirmTarget.seriesId ? (
+              {refusal ? null : confirmTarget.seriesId ? (
                 <>
                   <button
                     type="button"

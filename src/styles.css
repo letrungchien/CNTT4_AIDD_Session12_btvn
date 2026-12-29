@@ -386,6 +386,11 @@ body {
   color: var(--text-muted);
 }
 
+.modal-body.refusal {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .modal-actions {
   display: flex;
   justify-content: flex-end;

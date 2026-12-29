@@ -1,0 +1,80 @@
+
+> test
+> node --test --test-reporter=spec
+
+✔ đặt được một lịch hợp lệ (421.7132ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (16.1963ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (40.3348ms)
+✔ hai lịch liền kề đều được nhận (60.4081ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (36.3002ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (32.6881ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (24.9387ms)
+✔ hủy lịch không tồn tại trả 404 (2.5771ms)
+✔ hủy lịch đã hủy bị từ chối và nói rõ lý do (469.6556ms)
+✔ hủy các buổi còn lại từ một buổi đã hủy bị từ chối, buổi sau giữ nguyên (65.0894ms)
+✔ buổi phía sau đã hủy lẻ không cản việc hủy các buổi còn lại (70.7045ms)
+✖ hủy lịch của ngày đã qua bị từ chối, lịch vẫn Đã đặt (449.2156ms)
+✖ đúng giờ bắt đầu theo giờ Việt Nam thì bị từ chối (66.5601ms)
+✔ còn một giây mới bắt đầu thì vẫn hủy được (306.3672ms)
+✖ hủy các buổi còn lại từ buổi đã bắt đầu bị từ chối, cả chuỗi giữ nguyên (54.4839ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 12
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1114.8959
+
+✖ failing tests:
+
+test at tests\cancel-started.test.js:15:1
+✖ hủy lịch của ngày đã qua bị từ chối, lịch vẫn Đã đặt (449.2156ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///E:/ADV-k24/Ss12/btvn/booking-app/tests/cancel-started.test.js:20:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+test at tests\cancel-started.test.js:25:1
+✖ đúng giờ bắt đầu theo giờ Việt Nam thì bị từ chối (66.5601ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///E:/ADV-k24/Ss12/btvn/booking-app/tests/cancel-started.test.js:30:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+test at tests\cancel-started.test.js:46:1
+✖ hủy các buổi còn lại từ buổi đã bắt đầu bị từ chối, cả chuỗi giữ nguyên (54.4839ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///E:/ADV-k24/Ss12/btvn/booking-app/tests/cancel-started.test.js:51:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual'
+  }

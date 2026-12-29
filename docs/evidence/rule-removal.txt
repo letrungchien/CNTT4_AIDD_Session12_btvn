@@ -1,0 +1,51 @@
+Thử bỏ quy tắc trong code (không commit), chạy npm test, rồi git restore.
+Chạy trên commit 1ee75d0
+
+## Bỏ quy tắc 1: không hủy lịch đã hủy
+-    if (existing.status === 'cancelled') {
++    if (false) {
+tests 17, pass 14, fail 3
+✖ hủy lịch đã hủy bị từ chối và nói rõ lý do
+✖ hủy các buổi còn lại từ một buổi đã hủy bị từ chối, buổi sau giữ nguyên
+✖ quy tắc hủy áp dụng đúng cho lịch tạo từ bản 0.1
+Sau git restore server: git status --short trống
+
+## Bỏ quy tắc 2: không hủy lịch đã bắt đầu
+-    if (hasStarted(existing, currentTime())) {
++    if (false) {
+tests 17, pass 13, fail 4
+✖ hủy lịch của ngày đã qua bị từ chối, lịch vẫn Đã đặt
+✖ đúng giờ bắt đầu theo giờ Việt Nam thì bị từ chối
+✖ hủy các buổi còn lại từ buổi đã bắt đầu bị từ chối, cả chuỗi giữ nguyên
+✖ quy tắc hủy áp dụng đúng cho lịch tạo từ bản 0.1
+Sau git restore server: git status --short trống
+
+## Coi giờ của lịch là giờ UTC thay cho giờ Việt Nam
+-const VIETNAM_OFFSET = '+07:00';
++const VIETNAM_OFFSET = '+00:00';
+tests 17, pass 16, fail 1
+✖ đúng giờ bắt đầu theo giờ Việt Nam thì bị từ chối
+Sau git restore server: git status --short trống
+
+## Đúng giờ bắt đầu vẫn cho hủy (<= thành <)
+-  return new Date(`${date}T${startTime}:00${VIETNAM_OFFSET}`) <= now;
++  return new Date(`${date}T${startTime}:00${VIETNAM_OFFSET}`) < now;
+tests 17, pass 16, fail 1
+✖ đúng giờ bắt đầu theo giờ Việt Nam thì bị từ chối
+Sau git restore server: git status --short trống
+
+## Bỏ phần sớm hơn: chặn cả lịch chưa bắt đầu trong ngày
+-  return new Date(`${date}T${startTime}:00${VIETNAM_OFFSET}`) <= now;
++  return new Date(`${date}T00:00:00${VIETNAM_OFFSET}`) <= now;
+tests 17, pass 16, fail 1
+✖ còn một giây mới bắt đầu thì vẫn hủy được
+Sau git restore server: git status --short trống
+
+## Tính cả buổi đã hủy lẻ vào danh sách vừa hủy
+-  date >= ? AND status = 'booked' ORDER BY
++  date >= ? ORDER BY
+tests 17, pass 16, fail 1
+✖ buổi phía sau đã hủy lẻ không cản việc hủy các buổi còn lại
+Sau git restore server: git status --short trống (trừ tệp kết quả này)
+
+Sau khi khôi phục hết: tests 17, pass 17, fail 0

@@ -12,3 +12,4 @@ Các quyết định sản phẩm và giao diện cần tuân thủ (kiểm tra 
 8. **Xác nhận trước khi hủy:** Bấm `Hủy lịch` phải hiện bước hỏi xác nhận bằng tiếng Việt trước khi thực hiện hủy; nếu người dùng hủy bỏ thao tác thì lịch vẫn giữ trạng thái `Đã đặt`.
 9. **Không quản lý phòng họp:** Ứng dụng chỉ hiển thị danh sách phòng có sẵn, không có chức năng thêm, sửa hoặc xóa phòng.
 10. **Không chép dữ liệu giả từ mockup:** Dữ liệu hiển thị lấy từ API/CSDL thật, không chép dữ liệu mẫu chỉ có trong ảnh thiết kế (như `Ôn tập sprint`) vào ứng dụng.
+11. **Từ chối hủy (từ bản 0.2):** Máy chủ trả 409 và giữ nguyên dữ liệu khi lịch đã hủy (`Lịch này đã được hủy trước đó`) hoặc đã bắt đầu theo giờ Việt Nam (`Không thể hủy lịch đã bắt đầu`). Hộp thoại hiện đúng câu đó và chỉ còn nút `Đóng`. Chi tiết ở `docs/specs/cancel-rules.md`.

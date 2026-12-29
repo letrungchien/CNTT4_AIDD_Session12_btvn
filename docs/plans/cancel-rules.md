@@ -26,7 +26,7 @@
   - đúng giờ bắt đầu theo giờ Việt Nam thì bị từ chối;
   - còn một giây mới bắt đầu thì vẫn hủy được (canh cho quy tắc không chặn quá tay; dự kiến xanh ngay);
   - `following` từ buổi đã bắt đầu trả 409, cả chuỗi giữ `booked`;
-  - lịch đã hủy và đã qua thì báo câu "đã được hủy trước đó" (dự kiến xanh ngay sau Task 1).
+  - trường hợp vừa đã hủy vừa đã qua chuyển sang Task 3: quy tắc này chặn hủy lịch đã qua, nên muốn có lịch như vậy phải dựng sẵn từ dữ liệu cũ.
 - Kiểm: `npm test`; đỏ vì nhận 200 thay cho 409. Test chỉ gọi API nên không trượt vì thiếu tệp `server/booking-time.js`.
 
 ## Task 3: Giao diện báo lý do từ chối (tiêu chí 1 đến 7 trên trình duyệt)
